@@ -1,0 +1,11 @@
+{
+  "name": "recipe-book",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Клиентское веб-приложение «Книга рецептов»",
+  "scripts": {
+    "start": "python3 -m http.server 5173 --directory site",
+    "test": "node --test"
+  }
+}
