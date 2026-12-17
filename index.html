@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Книга рецептов: смузи, покебоулы и рецепты из интернета. Рецепты сохраняются в браузере." />
+  <title>Книга рецептов</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="hero">
+    <h1 class="hero__title">Книга рецептов</h1>
+    <p class="hero__subtitle">Смузи, покебоулы и рецепты из интернета</p>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <div class="tabs" role="tablist" aria-label="Категории">
+        <button class="tab is-active" data-filter="all">Все</button>
+        <button class="tab" data-filter="smoothie">Смузи</button>
+        <button class="tab" data-filter="poke">Покебоулы</button>
+        <button class="tab" data-filter="other">Другое</button>
+        <button class="tab" data-filter="fav">Избранное</button>
+      </div>
+      <div class="controls__right">
+        <input id="search" class="search" type="search" placeholder="Поиск по рецептам" aria-label="Поиск по рецептам" />
+        <select id="sort" class="select" aria-label="Сортировка">
+          <option value="new">Сначала новые</option>
+          <option value="title">По названию А–Я</option>
+          <option value="kcal-asc">Калории: по возрастанию</option>
+          <option value="kcal-desc">Калории: по убыванию</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="add-btn" class="btn btn--primary">+ Добавить рецепт</button>
+      <button id="online-btn" class="btn">Найти в интернете</button>
+    </div>
+
+    <p id="counter" class="counter"></p>
+    <section id="grid" class="grid" aria-live="polite"></section>
+    <p id="empty" class="empty" hidden></p>
+
+    <div class="reset">
+      <button id="reset-btn" class="btn btn--link">Вернуть стандартные рецепты</button>
+    </div>
+  </main>
+
+  <!-- Просмотр рецепта -->
+  <dialog id="view-modal" class="modal" aria-label="Рецепт">
+    <button class="modal__close" data-close aria-label="Закрыть">✕</button>
+    <div id="view-body"></div>
+  </dialog>
+
+  <!-- Добавление рецепта -->
+  <dialog id="add-modal" class="modal" aria-label="Новый рецепт">
+    <button class="modal__close" data-close aria-label="Закрыть">✕</button>
+    <h2>Новый рецепт</h2>
+    <form id="add-form" class="form" autocomplete="off" novalidate>
+      <label>Название
+        <input name="title" maxlength="80" />
+        <span class="field-error" data-error-for="title" role="alert"></span>
+      </label>
+      <div class="form__row">
+        <label>Категория
+          <select name="type">
+            <option value="smoothie">Смузи</option>
+            <option value="poke">Покебоул</option>
+            <option value="other">Другое</option>
+          </select>
+        </label>
+        <label>Значок
+          <input name="emoji" maxlength="4" placeholder="🍓" />
+        </label>
+      </div>
+      <div class="form__row">
+        <label>Время
+          <input name="time" placeholder="10 мин" />
+          <span class="field-error" data-error-for="time" role="alert"></span>
+        </label>
+        <label>Калории
+          <input name="kcal" inputmode="numeric" placeholder="250" />
+          <span class="field-error" data-error-for="kcal" role="alert"></span>
+        </label>
+      </div>
+      <label>Краткое описание
+        <input name="desc" />
+        <span class="field-error" data-error-for="desc" role="alert"></span>
+      </label>
+      <label>Ингредиенты <span class="hint">каждый с новой строки</span>
+        <textarea name="ingredients" rows="4"></textarea>
+        <span class="field-error" data-error-for="ingredients" role="alert"></span>
+      </label>
+      <label>Шаги приготовления <span class="hint">каждый с новой строки</span>
+        <textarea name="steps" rows="4"></textarea>
+        <span class="field-error" data-error-for="steps" role="alert"></span>
+      </label>
+      <label>Совет <span class="hint">необязательно</span>
+        <input name="tip" />
+        <span class="field-error" data-error-for="tip" role="alert"></span>
+      </label>
+      <p class="hint">Черновик сохраняется в sessionStorage и пропадёт при закрытии вкладки.</p>
+      <div class="form__actions">
+        <button type="button" class="btn" data-close>Отмена</button>
+        <button type="submit" class="btn btn--primary">Сохранить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Поиск рецептов в интернете (внешний API) -->
+  <dialog id="online-modal" class="modal modal--wide" aria-label="Поиск рецептов в интернете">
+    <button class="modal__close" data-close aria-label="Закрыть">✕</button>
+    <h2>Рецепты из интернета</h2>
+    <form id="online-form" class="online__search">
+      <input id="online-input" class="search" type="search" placeholder="Например: chicken" aria-label="Название блюда" autocomplete="off" />
+      <button class="btn btn--primary" type="submit">Найти</button>
+    </form>
+    <div id="online-results" class="online__results" aria-live="polite"></div>
+    <p class="hint">Данные предоставляет открытый API TheMealDB.</p>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">Рецепты хранятся в вашем браузере</footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
